@@ -9,9 +9,13 @@ parts, and it has the parts, as assets of its releases. A program that needs the
 downloads the compiler (`c`, of the renderer: `tools/c/install.cpp` there names the four parts
 it uses, 111 MB, a gigabyte unpacked).
 
-**The repository is private and stays so.** The parts are Apple's software, which its licence
-does not let anyone pass on to the public. A machine downloads a part with a GitHub token that
-may read this repository (a fine-grained one, "Contents: Read-only").
+**The parts are Apple's SDKs and tools, unmodified.** Every file in a part is the file Apple
+ships, byte for byte, with its signature: nothing is patched, rebuilt or re-signed. The only
+change is which files go together. They are split into parts, and the universal binaries of
+the Metal toolchain are thinned to one architecture (`ditto --arch`, which keeps that slice and
+its signature as they are). The files are Apple's, under Apple's licence, which does not allow
+passing them on; that is known, and the parts are here anyway. The repository is public: a
+part is downloaded by its address with no token.
 
 ## The parts
 
