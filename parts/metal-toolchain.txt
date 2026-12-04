@@ -10,6 +10,7 @@ Metal.xctoolchain/usr/metal/*/bin/metal                     metal-compiler-{arch
 Metal.xctoolchain/usr/metal/*/bin/metallib                  metal-compiler-{arch}
 Metal.xctoolchain/usr/metal/*/bin/air-lld                   metal-compiler-{arch}
 Metal.xctoolchain/usr/metal/*/lib/clang/*/include           metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/*/lib/clang/*/lib               metal-compiler-{arch}  # the runtimes metallib links (libmetal_rt_osx.a, ray tracing, logging)
 Metal.xctoolchain/usr/metal/*/ToolchainInfo.*               metal-compiler-{arch}
 Metal.xctoolchain/ToolchainInfo.plist                       metal-compiler-{arch}
 
