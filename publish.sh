@@ -41,13 +41,13 @@ if [ ${#upload[@]} -gt 0 ]; then
     gh release upload "$tag" --repo "$repository" "${upload[@]}" >&2
 fi
 
-# Every asset by the address the API gives it out at (which a private repository needs: with
-# "Accept: application/octet-stream" and a token), its size and what it hashes to.
-assets="$(gh api "repos/$repository/releases/tags/$tag" --paginate --jq '.assets[] | "\(.name) \(.id)"')"
+# Every part by the address it is downloaded from, its size and what it hashes to: the rows of
+# a program's table of what it downloads.
+names="$(gh api "repos/$repository/releases/tags/$tag" --paginate --jq '.assets[].name')"
 echo "$tag"
 while read -r part size sha; do
-    id="$(printf '%s\n' "$assets" | awk -v name="$part-$VERSION.tar.xz" '$1 == name { print $2 }')"
-    [ -n "$id" ] || { echo "publish.sh: $part-$VERSION.tar.xz is not in the release" >&2; exit 1; }
-    printf '%s\n    https://api.github.com/repos/%s/releases/assets/%s\n    sha256 %s  (%.1f MB)\n' \
-        "$part-$VERSION.tar.xz" "$repository" "$id" "$sha" "$(echo "$size" | awk '{ print $1 / 1e6 }')"
+    file="$part-$VERSION.tar.xz"
+    printf '%s\n' "$names" | grep -q -x -F "$file" || { echo "publish.sh: $file is not in the release" >&2; exit 1; }
+    printf '%s\n    https://github.com/%s/releases/download/%s/%s\n    sha256 %s  (%.1f MB)\n' \
+        "$file" "$repository" "$tag" "$file" "$sha" "$(echo "$size" | awk '{ print $1 / 1e6 }')"
 done < "$out/manifest.txt"
