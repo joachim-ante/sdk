@@ -1,0 +1,31 @@
+# The parts of Apple's Metal toolchain: PATTERN PART, the first rule that matches a file has it
+# (make.sh says what a pattern is). Every part is made for each architecture.
+
+# ---- The compiler: .metal to .air to .metallib. A compile loads nothing else. ----
+Metal.xctoolchain/usr/bin/metal                             metal-compiler-{arch}
+Metal.xctoolchain/usr/bin/metallib                          metal-compiler-{arch}
+Metal.xctoolchain/usr/bin/air-lld                           metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/current                         metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/*/bin/metal                     metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/*/bin/metallib                  metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/*/bin/air-lld                   metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/*/lib/clang/*/include           metal-compiler-{arch}
+Metal.xctoolchain/usr/metal/*/ToolchainInfo.*               metal-compiler-{arch}
+Metal.xctoolchain/ToolchainInfo.plist                       metal-compiler-{arch}
+
+# ---- The GPU backends: AIR to a GPU's machine code, for binaries compiled ahead ----
+Metal.xctoolchain/usr/metal/*/lib/libapplegpu*              metal-gpu-apple-{arch}
+Metal.xctoolchain/usr/metal/*/lib/applegpu*                 metal-gpu-apple-{arch}
+Metal.xctoolchain/usr/metal/*/lib/AMD*                      metal-gpu-amd-intel-{arch}
+Metal.xctoolchain/usr/metal/*/lib/amd_*                     metal-gpu-amd-intel-{arch}
+Metal.xctoolchain/usr/metal/*/lib/libAMD*                   metal-gpu-amd-intel-{arch}
+Metal.xctoolchain/usr/metal/*/lib/libigc.dylib              metal-gpu-amd-intel-{arch}
+Metal.xctoolchain/usr/metal/*/lib/libMTLIGCCompilerPlugin.dylib  metal-gpu-amd-intel-{arch}
+Metal.xctoolchain/usr/metal/*/lib/runtime.igc64.split       metal-gpu-amd-intel-{arch}
+
+# ---- The compiler of ML models (coreai-build) ----
+Metal.xctoolchain/usr/bin/coreai-build                      metal-coreai-{arch}
+Metal.xctoolchain/System                                    metal-coreai-{arch}
+
+# ---- Every other tool: air-opt, air-objdump, air-nm, air-ar, the -nt drivers, ... ----
+Metal.xctoolchain/usr                                       metal-tools-{arch}

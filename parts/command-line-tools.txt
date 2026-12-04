@@ -1,0 +1,105 @@
+# The parts of Apple's command line tools: PATTERN PART, the first rule that matches a file has
+# it (make.sh says what a pattern is). The paths are those of the packages' payload, which is
+# how the tools lie under /.
+
+# ---- git ----
+Library/Developer/CommandLineTools/usr/bin/git*                         git-arm64
+Library/Developer/CommandLineTools/usr/bin/scalar                       git-arm64
+Library/Developer/CommandLineTools/usr/libexec/git-core                 git-arm64
+Library/Developer/CommandLineTools/usr/share/git-core                   git-arm64
+Library/Developer/CommandLineTools/usr/share/bash-completion            git-arm64
+
+# ---- Swift: the compiler, its package manager, SourceKit, the testing frameworks ----
+Library/Developer/CommandLineTools/usr/bin/swift*                       swift-arm64
+Library/Developer/CommandLineTools/usr/bin/sourcekit-lsp                swift-arm64
+Library/Developer/CommandLineTools/usr/bin/*-swift-linux-musl-clang*    swift-arm64
+Library/Developer/CommandLineTools/usr/lib/swift*                       swift-arm64
+Library/Developer/CommandLineTools/usr/lib/libSwift*                    swift-arm64
+Library/Developer/CommandLineTools/usr/lib/sourcekitd*                  swift-arm64
+Library/Developer/CommandLineTools/usr/lib/libIndexStore.dylib          swift-arm64
+Library/Developer/CommandLineTools/usr/libexec/swift                    swift-arm64
+Library/Developer/CommandLineTools/usr/share/swift                      swift-arm64
+Library/Developer/CommandLineTools/usr/share/doc/swift                  swift-arm64
+Library/Developer/CommandLineTools/usr/share/pm                         swift-arm64
+Library/Developer/CommandLineTools/usr/include/swift                    swift-arm64
+Library/Developer/CommandLineTools/Library/Developer/Frameworks         swift-arm64
+Library/Developer/CommandLineTools/Library/Developer/usr                swift-arm64
+
+# ---- The debugger, and the Python it is scripted with ----
+Library/Developer/CommandLineTools/usr/bin/lldb*                        lldb-arm64
+Library/Developer/CommandLineTools/usr/bin/python3*                     lldb-arm64
+Library/Developer/CommandLineTools/usr/bin/pip3*                        lldb-arm64
+Library/Developer/CommandLineTools/usr/bin/pydoc3*                      lldb-arm64
+Library/Developer/CommandLineTools/usr/bin/2to3*                        lldb-arm64
+Library/Developer/CommandLineTools/Library/PrivateFrameworks/LLDB.framework  lldb-arm64
+Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework lldb-arm64
+
+# ---- What an editor uses of clang ----
+Library/Developer/CommandLineTools/usr/bin/clangd                       clang-tools-arm64
+Library/Developer/CommandLineTools/usr/bin/clang-format*                clang-tools-arm64
+Library/Developer/CommandLineTools/usr/bin/clang-cas-test               clang-tools-arm64
+Library/Developer/CommandLineTools/usr/bin/xcindex-test                 clang-tools-arm64
+Library/Developer/CommandLineTools/usr/lib/libclang.dylib               clang-tools-arm64
+
+# ---- The compiler: what compiles and links C, C++ and Objective-C for macOS ----
+Library/Developer/CommandLineTools/usr/bin/clang                        compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/clang++                      compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/clang-cache                  compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/cc                           compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/c++                          compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/gcc                          compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/g++                          compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/cpp                          compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/ld                           compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/as                           compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/ar                           compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/libtool                      compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/ranlib                       compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/nm                           compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/llvm-nm                      compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/otool                        compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/llvm-otool                   compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/strip                        compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/lipo                         compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/vtool                        compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/install_name_tool            compiler-arm64
+Library/Developer/CommandLineTools/usr/bin/codesign_allocate            compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/clang/*.*.*                  compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/clang/*/include              compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/clang/*/share                compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib/darwin/libclang_rt.osx.a  compiler-arm64
+Library/Developer/CommandLineTools/usr/share/clang                      compiler-arm64
+# What ld and the tools above are linked against.
+Library/Developer/CommandLineTools/usr/lib/libLTO.dylib                 compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/libtapi.dylib                compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/libcodedirectory.dylib       compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/libswiftDemangle.dylib       compiler-arm64
+Library/Developer/CommandLineTools/usr/lib/libxcrun.dylib               compiler-arm64
+
+# ---- clang's runtime libraries beyond the one every macOS program links ----
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib/darwin/*osx*     sanitizers-macos
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib/darwin/*xros*    runtimes-xros
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib/darwin/*watchos* runtimes-watchos
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib/darwin/*tvos*    runtimes-tvos
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib/darwin/*ios*     runtimes-ios
+Library/Developer/CommandLineTools/usr/lib/clang/*/lib                  runtimes-other
+
+# ---- Documentation ----
+Library/Developer/CommandLineTools/usr/share/man                        tools-man
+Library/Developer/CommandLineTools/Library/Developer/Acknowledgments.pdf  tools-man
+
+# ---- Every other tool: dsymutil, objdump, dwarfdump, tapi, make, m4, bison, flex, ... ----
+Library/Developer/CommandLineTools/usr                                  tools-arm64
+
+# ---- The macOS SDK ----
+Library/Developer/CommandLineTools/SDKs/*/usr/share/man                 sdk-macos-man
+Library/Developer/CommandLineTools/SDKs/*/usr/lib/swift                 sdk-macos-swift
+Library/Developer/CommandLineTools/SDKs/**/*.swiftmodule                sdk-macos-swift
+Library/Developer/CommandLineTools/SDKs/**/*.swiftcrossimport           sdk-macos-swift
+Library/Developer/CommandLineTools/SDKs/*/System/Library/Perl           sdk-macos-scripting
+Library/Developer/CommandLineTools/SDKs/*/System/Library/Frameworks/Ruby.framework  sdk-macos-scripting
+Library/Developer/CommandLineTools/SDKs/*/System/Library/Frameworks/Tcl.framework   sdk-macos-scripting
+Library/Developer/CommandLineTools/SDKs/*/System/Library/Frameworks/Tk.framework    sdk-macos-scripting
+# The headers and the .tbd stubs, of the public and the private frameworks: a public one
+# re-exports private ones, and the linker reads those.
+Library/Developer/CommandLineTools/SDKs                                 sdk-macos
